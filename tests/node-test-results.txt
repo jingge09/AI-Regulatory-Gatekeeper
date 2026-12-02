@@ -1,0 +1,32 @@
+✔ baseline statutory threshold is strict greater than 10^25 FLOPs (1.492184ms)
+✔ compute-based systemic-risk presumption follows selected policy threshold (0.418859ms)
+✔ independent high-impact criterion triggers below compute threshold (0.193686ms)
+✔ Commission designation triggers below compute threshold (0.184263ms)
+✔ accepted Article 52 rebuttal can rebut capability path but not Commission designation (0.332281ms)
+✔ non-systemic model has four Article 53 duty groups (0.980439ms)
+✔ open-source exception needs each modeled condition and removes only 53(1)(a),(b) (0.310799ms)
+✔ systemic-risk open-weights profile gets all Article 53 and 55 groups (0.292903ms)
+✔ Article 55 maps exactly four systemic-risk obligations (0.333974ms)
+✔ outside modeled scope produces no duties (0.30434ms)
+✔ alternative policy can selectively retain duties (0.327714ms)
+✔ burden is deterministic arithmetic over low/base/high assumptions (0.385088ms)
+✔ policy removal changes costs while rule trigger remains traceable (0.207987ms)
+✔ invalid profiles, thresholds, budgets and cost values are rejected (0.417687ms)
+✔ scenario comparison is reproducible and fingerprints are key-order independent (0.565034ms)
+✔ compute uncertainty endpoints flag a threshold-sensitive classification (0.313432ms)
+✔ Article 111(3) transition is flagged only before 2 August 2025 (0.627967ms)
+✔ invalid market-entry dates are rejected (0.124835ms)
+✔ policy normalization accepts only known obligation keys (0.096503ms)
+✔ access-barrier signal is only a synthetic cost-at-budget flag (0.256028ms)
+✔ integration: alternative threshold changes trigger, duties, costs and burden output together (2.916568ms)
+✔ integration: all Article 53(2) conditions remove only a and b for non-systemic model (0.236779ms)
+✔ integration: out-of-scope profile yields no duties and zero modeled cost (0.239003ms)
+✔ integration: exported scenario input round-trips to identical analysis and fingerprint (1.065504ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 134.630998

@@ -1,0 +1,11 @@
+test_focus_and_dynamic_result_live_regions_exist (__main__.AccessibilityStatic.test_focus_and_dynamic_result_live_regions_exist) ... ok
+test_inputs_have_explicit_or_wrapping_labels (__main__.AccessibilityStatic.test_inputs_have_explicit_or_wrapping_labels) ... ok
+test_landmarks_and_one_main_heading (__main__.AccessibilityStatic.test_landmarks_and_one_main_heading) ... ok
+test_muted_small_text_palette_meets_normal_text_contrast_on_white (__main__.AccessibilityStatic.test_muted_small_text_palette_meets_normal_text_contrast_on_white) ... ok
+test_no_empty_controls_and_external_links_are_safe (__main__.AccessibilityStatic.test_no_empty_controls_and_external_links_are_safe) ... ok
+test_no_horizontal_layout_min_width_or_mozilla_brand_mark (__main__.AccessibilityStatic.test_no_horizontal_layout_min_width_or_mozilla_brand_mark) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.003s
+
+OK

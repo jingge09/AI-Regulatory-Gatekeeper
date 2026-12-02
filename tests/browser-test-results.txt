@@ -1,0 +1,6 @@
+setUpClass (__main__.BrowserSmoke) ... skipped "Chromium unavailable in this environment: BrowserType.launch: Executable doesn't exist at /home/agent/.cache/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-linux64/chrome-headless-shell\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run the following command to download new browsers: ║\n║                                                            ║\n║     playwright install                                     ║\n║                                                            ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝"
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.415s
+
+OK (skipped=1)

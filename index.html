@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172c3d">
+  <meta name="description" content="An open research prototype for exploring who AI safety rules may burden, using transparent EU AI Act scenarios and synthetic assumptions.">
+  <title>AI Regulatory Gatekeeper — policy simulation</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to simulator</a>
+  <header class="site-header">
+    <div class="brand-mark" aria-hidden="true">AG</div>
+    <div class="brand-copy"><span>OPEN POLICY RESEARCH</span><strong>AI Regulatory Gatekeeper</strong></div>
+    <a class="header-link" href="#method">How this model works <span aria-hidden="true">↗</span></a>
+  </header>
+  <main id="main" class="layout">
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow">Interactive research prototype · v0.2.0</p>
+      <h1 id="page-title">Who bears the burden<br class="desktop-break"> of AI safety rules?</h1>
+      <p class="lede">Explore how selected EU AI Act obligations change across developer profiles and policy scenarios. Adjust the assumptions, inspect the legal sources, and export a reproducible scenario.</p>
+      <div class="hero-note"><strong>Scenario model — not compliance advice.</strong> Organizations and costs are invented for demonstration. Results estimate modeled obligations and assumed resource burden; they do not predict real market exclusion or measure safety.</div>
+      <div class="hero-meta"><span><i class="dot dot-law"></i>Statutory text linked</span><span><i class="dot dot-assumption"></i>Assumptions editable</span><span><i class="dot dot-local"></i>Runs in your browser</span></div>
+    </section>
+
+    <nav class="section-nav" aria-label="Simulator sections">
+      <a href="#scenarios">01 Scenarios</a><a href="#profiles">02 Profiles</a><a href="#results">03 Results</a><a href="#method">04 Method &amp; sources</a>
+    </nav>
+
+    <section id="scenarios" class="panel" aria-labelledby="scenario-title">
+      <div class="panel-heading"><div><p class="eyebrow">POLICY DESIGN</p><h2 id="scenario-title">Set your scenarios</h2></div><span class="step-number">01</span></div>
+      <p class="section-intro">The baseline uses the Act’s 10<sup>25</sup> FLOPs presumption. Set a different compute threshold for the counterfactual and decide which obligation groups it retains. Legal mapping reviewed against the consolidated Act as of December 1, 2026.</p>
+      <div class="scenario-grid">
+        <div class="scenario-card baseline-card"><div class="card-top"><span class="scenario-tag">CURRENT STATUTE</span><span class="law-badge">Source linked</span></div><h3>Baseline</h3><p>EU AI Act, Articles 51, 53 and 55</p><label for="base-threshold">Compute presumption · log<sub>10</sub> FLOPs</label><input id="base-threshold" type="number" value="25" readonly aria-describedby="base-note"><small id="base-note">Systemic risk is presumed only when compute is <em>greater than</em> this value.</small></div>
+        <div class="scenario-card counter-card"><div class="card-top"><span class="scenario-tag">YOUR COUNTERFACTUAL</span><span class="assumption-badge">Assumption</span></div><h3>Alternative policy</h3><p>Editable scenario; not current law</p><label for="alt-threshold">Compute threshold · log<sub>10</sub> FLOPs</label><div class="input-with-unit"><input id="alt-threshold" type="number" min="20" max="30" step="0.1" value="26"><span>log<sub>10</sub> FLOPs</span></div><small>Boundary range: 20–30. Exact equality does not trigger the compute presumption.</small></div>
+      </div>
+      <details class="obligation-editor"><summary>Choose obligations retained in the alternative</summary><p class="muted">Uncheck an obligation to remove it in the counterfactual, even if its statutory trigger would otherwise apply. This is a policy assumption, not a legal interpretation.</p><div id="policy-rules" class="rule-toggle-grid"></div></details>
+      <div class="toolbar"><button id="reset-button" class="button button-secondary" type="button">Reset example</button><button id="export-button" class="button button-primary" type="button">Export scenario JSON</button><label class="button button-secondary file-button" for="import-file">Import scenario</label><input id="import-file" type="file" accept="application/json,.json" hidden><span id="export-status" class="sr-only" role="status" aria-live="polite"></span></div>
+    </section>
+
+    <section id="profiles" class="panel" aria-labelledby="profiles-title">
+      <div class="panel-heading"><div><p class="eyebrow">ORGANIZATION ASSUMPTIONS</p><h2 id="profiles-title">Configure developer profiles</h2></div><span class="step-number">02</span></div>
+      <p class="section-intro">These are synthetic archetypes, not named companies or observed market data. Edit one profile or add your own hypothetical case. No profile data leaves this page.</p>
+      <div class="profile-toolbar"><label for="profile-select">Profile to edit</label><select id="profile-select"></select><button id="add-profile" class="button button-secondary" type="button">＋ Add hypothetical profile</button><button id="remove-profile" class="text-button" type="button">Remove selected</button></div>
+      <div id="profile-editor" class="profile-editor"></div>
+      <details class="cost-editor"><summary>Edit assumed annual costs (EUR)</summary><p class="muted">Low/base/high estimates are invented inputs, not measured compliance costs. Each obligation’s cost is held constant across profiles; change them to explore sensitivity. Values must satisfy low ≤ base ≤ high.</p><div id="cost-table" class="cost-table"></div></details>
+    </section>
+
+    <section id="results" class="panel" aria-labelledby="results-title">
+      <div class="panel-heading"><div><p class="eyebrow">COMPARATIVE OUTPUT</p><h2 id="results-title">Read the scenario results</h2></div><span class="step-number">03</span></div>
+      <div id="error-message" class="error-message" role="alert" hidden></div>
+      <div class="summary-grid" id="summary-cards" role="status" aria-live="polite" aria-atomic="true"></div>
+      <div class="chart-block"><div class="chart-heading"><div><h3>Assumed burden by profile</h3><p>Base estimate as a share of each profile’s assumed annual resource budget.</p></div><span class="units-tag">Not a measure of safety</span></div><div id="burden-chart" class="burden-chart" role="img" aria-label="Comparison of hypothetical burden ratios"></div><div class="legend"><span><i class="legend-dot baseline-dot"></i>Baseline</span><span><i class="legend-dot alternative-dot"></i>Alternative</span></div></div>
+      <div class="table-heading"><h3>Obligations, modeled costs and access signals</h3><p>Costs model the full obligation set, even for legacy models still inside Article 111(3)’s transition period. Cost ranges are assumptions. A cost-to-budget signal is a synthetic threshold only, not evidence of actual market access, exclusion or exit.</p></div>
+      <div class="table-scroll" tabindex="0" aria-label="Scrollable organization comparison table"><table><thead><tr><th scope="col">Hypothetical profile</th><th scope="col">Scope &amp; systemic status</th><th scope="col">Modeled obligations</th><th scope="col">Baseline assumed cost</th><th scope="col">Alternative assumed cost</th><th scope="col">Resource ratio shift</th><th scope="col">Potential access-barrier signal</th></tr></thead><tbody id="results-table"></tbody></table></div>
+      <details class="detail-results"><summary>View rule-by-rule trace</summary><div id="rule-trace"></div></details>
+      <div class="uncertainty-box"><div><p class="eyebrow">UNCERTAINTY CHECK</p><h3>How stable is the trigger?</h3><p>Set a compute estimate margin. The tool checks whether the selected model’s systemic-risk classification changes across the low and high compute assumptions. This is a sensitivity check, not a probability forecast.</p></div><div class="uncertainty-control"><label for="compute-margin">Compute estimate margin (± log<sub>10</sub> FLOPs)</label><input id="compute-margin" type="number" min="0" max="5" step="0.1" value="0.5"><div id="uncertainty-result" class="uncertainty-result" aria-live="polite"></div></div></div>
+      <div class="safety-boundary"><div class="safety-icon" aria-hidden="true">↗</div><div><strong>Safety objective and resource burden are separate outputs.</strong><p>Removing obligations can reduce a modeled cost while also removing a modeled safeguard. This prototype estimates neither safety performance nor the adequacy of alternative safeguards. Lower cost must not be read as better regulation or equivalent protection.</p></div></div>
+    </section>
+
+    <section id="method" class="panel method-panel" aria-labelledby="method-title">
+      <div class="panel-heading"><div><p class="eyebrow">TRANSPARENCY</p><h2 id="method-title">Rules, assumptions &amp; limits</h2></div><span class="step-number">04</span></div>
+      <div class="method-grid"><article><h3>What the model covers</h3><p>Providers of general-purpose AI models assumed to place models on the EU market. It maps selected Article 53(1)(a)–(d) and Article 55(1)(a)–(d) duties. Article 51 systemic-risk triggers are simplified to the compute presumption, a high-impact-capability input, and a Commission designation input.</p></article><article><h3>What the model does not decide</h3><p>It does not determine whether a real actor is a provider, whether a model legally qualifies as GPAI, whether a capability is high-impact, or whether the Commission would designate or accept a rebuttal. The scenario author enters those assumptions. An accepted Article 52 rebuttal removes the Article 51(1)(a) capability path in this model; Commission designation remains. Other Act duties, enforcement and detailed legal interpretation are outside scope.</p></article><article><h3>How open-source conditions are represented</h3><p>Article 53(2) relief is modeled only for duties (a) and (b), and only when four profile inputs are all true: qualifying free/open-source licence; weights public; architecture public; usage information public. The relief does not apply to systemic-risk models. This is a simplified checklist and does not certify legal qualification.</p></article><article><h3>Transition date and cost meaning</h3><p>For GPAI models placed on the EU market before 2 August 2025, Article 111(3) allows necessary steps to comply by 2 August 2027. The tool flags this transition but still shows the full obligation set and full-period synthetic cost estimates. All costs and budgets are invented inputs; ratios are burden proxies only.</p></article></div>
+      <h3 class="source-heading">Primary legal sources</h3><ul class="source-list"><li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727" target="_blank" rel="noreferrer">Regulation (EU) 2024/1689 — EUR-Lex consolidated text, 27 July 2026</a> <span>Articles 2, 51–55, 111; legal text</span></li><li><a href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng" target="_blank" rel="noreferrer">Regulation (EU) 2026/1744 — Digital Omnibus on AI</a> <span>Amendment source</span></li><li><a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-51" target="_blank" rel="noreferrer">European Commission AI Act Service Desk — Article 51</a> <span>Explanatory rendering</span></li><li><a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-52" target="_blank" rel="noreferrer">European Commission AI Act Service Desk — Article 52</a> <span>Notification and rebuttal procedure</span></li><li><a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-53" target="_blank" rel="noreferrer">European Commission AI Act Service Desk — Article 53</a> <span>GPAI provider obligations and limited open-source exception</span></li><li><a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-55" target="_blank" rel="noreferrer">European Commission AI Act Service Desk — Article 55</a> <span>Systemic-risk provider obligations</span></li><li><a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111" target="_blank" rel="noreferrer">European Commission AI Act Service Desk — Article 111</a> <span>Transitional compliance deadline for earlier GPAI models</span></li></ul>
+      <p class="legal-note">The EUR-Lex Regulation is the controlling legal source. Service Desk summaries are explanatory and are not legally binding. Rule mappings have not received independent legal review. Check current consolidated text before relying on this tool.</p>
+      <div class="repro-box"><strong>Reproducibility</strong><p>Export stores all profile inputs, policies, cost assumptions, engine version and a deterministic scenario checksum. Importing the file restores the same scenario inputs. Results are deterministic arithmetic; there are no random draws, external APIs or analytics.</p><span id="checksum-display" class="checksum">Scenario fingerprint: —</span></div>
+    </section>
+    <footer class="site-footer"><p>AI Regulatory Gatekeeper · independent research prototype · no Mozilla affiliation or endorsement implied.</p><p><a href="README.md">Project documentation</a> · <a href="VALIDATION_REPORT.md">Validation record</a> · <a href="SECURITY.md">Security</a></p></footer>
+  </main>
+  <script src="src/engine.js"></script><script src="src/app.js"></script>
+</body>
+</html>
