@@ -70,10 +70,10 @@ class AccessibilityStatic(unittest.TestCase):
         self.assertIn('no Mozilla affiliation or endorsement implied',self.html)
     def test_muted_small_text_palette_meets_normal_text_contrast_on_white(self):
         css=(ROOT/'styles.css').read_text()
-        palette=['#60717c','#5d6f78','#586b74','#596b75','#596d76']
+        palette=['#666159','#676259','#69645d','#656058']
         for color in palette:
             self.assertIn(color,css)
-            self.assertGreaterEqual(contrast(color,'#ffffff'),4.5, color)
+            self.assertGreaterEqual(contrast(color,'#fffefa'),4.5, color)
         self.assertNotRegex(css,r'#(?:71818a|6b7c85|77868d|6c7b83|6b7b84)\b')
 
 if __name__=='__main__': unittest.main(verbosity=2)
