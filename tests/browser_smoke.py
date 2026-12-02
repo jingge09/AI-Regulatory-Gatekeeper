@@ -55,7 +55,7 @@ class BrowserSmoke(unittest.TestCase):
         self.page.locator("#policy-rules [data-rule='55a']").uncheck()
         self.assertNotEqual(original, self.page.locator("#results-table").inner_text())
         self.page.locator(".cost-editor summary").click()
-        self.page.locator("#cost-53a-low").fill("9000")
+        self.page.locator("#cost-53a-low").fill("13000")
         self.assertIn("low ≤ base ≤ high", self.page.locator("#error-message").inner_text())
 
     def test_add_remove_export_import_reproducibly(self):
