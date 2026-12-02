@@ -19,7 +19,7 @@ Open `http://localhost:8000` in a current browser. The app can also be opened as
 ## Current status
 
 - Working local prototype: editable hypothetical profiles, EU market/provider scope assumptions, Articles 51/53/55 rule mapping, Article 53(2) checklist, Article 111(3) transition flag, alternative threshold and duty toggles, low/base/high synthetic costs, burden comparison, compute sensitivity, source trace, and JSON export/import.
-- Automated verification: 20 unit tests and 4 integration tests passed; 6 static accessibility checks passed. Browser automation is included but could not run in the supplied environment because Playwright's Chromium binary is unavailable. See [`VALIDATION_REPORT.md`](VALIDATION_REPORT.md).
+- Automated verification: 20 unit tests, 4 integration tests, 6 static accessibility checks and 5 Playwright browser tests passed in GitHub Actions. The local environment still lacks Chromium. See [`VALIDATION_REPORT.md`](VALIDATION_REPORT.md) and the [successful workflow run](https://github.com/jingge09/AI-Regulatory-Gatekeeper/actions/runs/46778659502).
 - No external user study, public deployment, contributors, partnerships, legal expert review, or market validation is claimed.
 - California SB 53 is not implemented.
 
