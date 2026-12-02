@@ -51,6 +51,7 @@ class BrowserSmoke(unittest.TestCase):
 
     def test_counterfactual_obligation_toggle_and_costs(self):
         original = self.page.locator("#results-table").inner_text()
+        self.page.locator(".obligation-editor summary").click()
         self.page.locator("#policy-rules [data-rule='55a']").uncheck()
         self.assertNotEqual(original, self.page.locator("#results-table").inner_text())
         self.page.locator("#cost-53a-low").fill("9000")
