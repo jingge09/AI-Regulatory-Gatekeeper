@@ -3,7 +3,7 @@
 **Prototype:** AI Regulatory Gatekeeper 0.2.0  
 **Execution date:** 1 December 2026  
 **Environment:** Node v24.22.3; Python 3.12.16; Playwright Python 1.62.0; container provides `/usr/bin/chromium` launcher but no working Chromium executable.  
-**Status:** Unit and static accessibility checks pass. Browser automation is blocked in this environment. No independent legal review or external user validation has been performed.
+**Status:** Local unit and static accessibility checks pass. A GitHub-hosted workflow also passed all five Playwright browser smoke tests on 2 December 2026 (commit `ba6da723021f5c3fb9d14508b31dd85d8ad34e3e`; [workflow run](https://github.com/jingge09/AI-Regulatory-Gatekeeper/actions/runs/46778659502)). Pages deployment is not yet enabled. No independent legal review or external user validation has been performed.
 
 ## 1. Summary of actual results
 
@@ -13,7 +13,10 @@
 | Integration tests: `node --test tests/test_integration.js` | **4 passed, 0 failed** | Baseline/counterfactual data flow, Article 53(2) exception through cost totals, out-of-scope behavior, and scenario input round-trip. |
 | Combined test run: `node --test tests/*.js` | **24 passed, 0 failed** | 20 unit plus 4 integration tests run together. Raw output: `tests/node-test-results.txt`. |
 | Static accessibility checks: `python3 tests/accessibility_static.py` | **6 passed, 0 failed** | Basic HTML landmarks, label association, focus/reduced-motion hooks, text contrast palette, safe external link attributes and no obvious horizontal min-width. Static checks only. |
-| Browser smoke tests: `python3 tests/browser_smoke.py` | **Skipped (0 executed)** | No UI behavior claim can be made from this run. Playwright could not find its Chromium headless shell; system launcher also points to a missing binary. |
+| Local browser smoke tests: `python3 tests/browser_smoke.py` | **Skipped (0 executed)** | The local environment lacks Playwright's Chromium binary. |
+| GitHub Actions browser smoke tests | **5 passed, 0 failed** | Playwright exercised threshold boundaries, Article 53 conditions/designation, counterfactual duty and cost controls, scenario export/import, responsive overflow, keyboard focus and console errors. [Run details](https://github.com/jingge09/AI-Regulatory-Gatekeeper/actions/runs/46778659502). This is automated smoke coverage, not a manual cross-browser or assistive-technology review. |
+| GitHub Actions combined CI | **Passed** | Unit/integration, static accessibility, browser smoke and syntax steps passed on commit `ba6da723021f5c3fb9d14508b31dd85d8ad34e3e`. |
+| GitHub Pages deployment workflow | **Failed: Pages not enabled** | `actions/configure-pages@v5` could not find an enabled Pages site. Configure the repository's Pages source as GitHub Actions, then rerun deployment. |
 | JavaScript parser: `node --check src/engine.js && node --check src/app.js` | **Pass** | Both source files parse without syntax errors. Does not verify runtime DOM behavior. |
 | Local HTTP asset smoke test | **4 responses passed** | The page, engine, app and stylesheet each returned HTTP 200 with non-empty bodies from a temporary local static server. Raw output: `tests/http-smoke-results.txt`. This verifies serving, not browser rendering. |
 | Legacy uploaded engine tests: `node --test test_engine.js` | **14 passed, 0 failed** | The uploaded v0.1 engine tests passed when rerun. |
@@ -54,9 +57,11 @@ The six static checks passed for semantic landmarks and heading structure, acces
 
 Not yet tested: WCAG 2.2 AA conformance, screen readers, zoom/reflow, forced-colors, color contrast with an automated analyzer, focus order in all dynamic states, chart text alternatives in a browser, mobile browsers or keyboard-only end-to-end completion. Static checks are not an accessibility certification.
 
-## 5. Browser failure evidence
+## 5. Browser and deployment evidence
 
-The current Playwright runner reported that no executable existed at its expected Playwright cache path (`chromium_headless_shell-1234/.../chrome-headless-shell`). The legacy test used `/usr/bin/chromium`; its launch log reported that `/usr/lib/chromium/chromium` was missing and exited with code 127. No web interaction occurred. To finish this validation, install a compatible browser with `python3 -m playwright install chromium` in an environment where installation is permitted, or set `BROWSER_EXECUTABLE` to an available browser, then rerun the browser suite and update this report with its raw output.
+The local Playwright runner reported that no executable existed at its expected cache path; the legacy runner also could not launch its system Chromium wrapper. The GitHub-hosted Playwright run subsequently installed Chromium and passed all five browser smoke tests (run linked above). This still does not substitute for manual visual inspection, multiple browser engines, screen-reader testing or full WCAG conformance testing.
+
+The GitHub Pages deployment run failed during `actions/configure-pages@v5` because the repository has no Pages site configured. Its log recommends enabling Pages with GitHub Actions as the publishing source. After the owner changes that one-time repository setting, a new push or manual workflow run can verify deployment.
 
 ## 6. Defects addressed in the v0.2 rewrite
 
